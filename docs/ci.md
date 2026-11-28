@@ -47,7 +47,7 @@ checks:
 `expect` applies to it too). The PR comment notes show the gate, the estimated ESP, the two-qubit count and the
 duration, and the entry certificate gets a `preflight` block. A `.json` profile path is relative to the config
 file and also counts as a watched file under `changed-only`. Preflight is offline: the IBM backends are
-frozen calibration snapshots from `qiskit-ibm-runtime` (`pip install veriq[preflight]`).
+frozen calibration snapshots from `qiskit-ibm-runtime` (`pip install veriq-quantum[preflight]`).
 
 Paths are relative to the config file. Errors are caught before anything runs, and `veriq ci` exits **3** with a
 message that names the entry and key. The cases are: unknown keys (with a "did you mean" hint), wrong types,

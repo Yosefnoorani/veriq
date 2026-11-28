@@ -5,7 +5,7 @@ frameworks and converts them **exactly** (global phase included) to Qiskit, so c
 from different frameworks:
 
 ```bash
-pip install 'veriq[qasm3,cirq,tket]'          # extras: qasm3 = qiskit-qasm3-import, cirq = cirq-core,
+pip install 'veriq-quantum[qasm3,cirq,tket]'          # extras: qasm3 = qiskit-qasm3-import, cirq = cirq-core,
                                               #         tket = pytket + pytket-qiskit
 veriq verify kernel.qasm kernel_cirq.py       # second positional = reference (same as --reference)
 veriq verify ansatz_tket.json --reference ansatz.qasm --framework tket

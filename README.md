@@ -1,5 +1,8 @@
 # Veriq — a truth layer for AI-written quantum code
 
+[![PyPI version](https://img.shields.io/pypi/v/veriq-quantum)](https://pypi.org/project/veriq-quantum/)
+[![Python versions](https://img.shields.io/pypi/pyversions/veriq-quantum)](https://pypi.org/project/veriq-quantum/)
+
 ![Veriq demo: a compiled circuit passes the histogram test, Veriq proves it wrong with a counterexample and a bug region](https://raw.githubusercontent.com/Yosefnoorani/veriq/main/docs/assets/veriq_demo.gif)
 
 **Tests and histograms say "looks right". Veriq proves whether a quantum circuit *is* right and, when it isn't, shows the input that breaks it.**
@@ -14,7 +17,6 @@
 
 ```bash
 pip install veriq-quantum          # import name and CLI: veriq   (Python 3.10+)
-# until the first PyPI release:  pip install "git+https://github.com/Yosefnoorani/veriq"
 ```
 
 ## Quickstart

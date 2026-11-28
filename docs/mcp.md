@@ -7,7 +7,7 @@ structured verdict, a concrete counterexample input, and hints it can act on, an
 Built on the official Python SDK (`mcp` ≥ 2.3). In SDK v2 the high-level server class is `MCPServer`; v1 called it `FastMCP`.
 
 ```bash
-pip install 'veriq[mcp]'          # or: pip install -e '.[mcp]' from a checkout
+pip install 'veriq-quantum[mcp]'          # or: pip install -e '.[mcp]' from a checkout
 veriq mcp                         # stdio (default), what desktop clients spawn
 veriq mcp --http --port 8765      # streamable HTTP on http://127.0.0.1:8765/mcp
 ```

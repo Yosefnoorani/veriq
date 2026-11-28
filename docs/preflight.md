@@ -80,7 +80,7 @@ Any FAIL gives **no-go**. Otherwise, any INCONCLUSIVE gives **warn**. Otherwise 
 
 `-b` accepts the following:
 
-- **IBM fake backends** from `qiskit-ibm-runtime` (pinned 0.51.0, extra `pip install veriq[preflight]`):
+- **IBM fake backends** from `qiskit-ibm-runtime` (pinned 0.51.0, extra `pip install veriq-quantum[preflight]`):
   `fake_torino`, `FakeBrisbane`, `sherbrooke`, … Each one is a frozen calibration snapshot shipped inside
   the package. Veriq records the properties file, its `last_update_date` and the sha256 of the data. The
   snapshot is **not today's device**. In 0.51.0, `fake_torino` (133 qubits, cz) is dated 2025-02-26 and
