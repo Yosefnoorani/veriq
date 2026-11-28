@@ -116,3 +116,15 @@ def test_analyze_rejects_oversized_circuit():
     r = run_worker({"op": "analyze", "tool": "circuit_metrics", "max_qubits": 5,
                     "circuits": {"candidate": big.data["qpy"]}, "options": {}}, 60, Limits())
     assert r.ok and r.data["status"] == "limit"
+
+
+@pytest.mark.skipif(network_isolation_method() != "bwrap", reason="private /tmp needs bwrap")
+def test_path_under_tmp_is_readable_when_listed(tmp_path):
+    """pytest's tmp_path (and any user path under /tmp) is hidden by the sandbox's private /tmp tmpfs
+    unless readable_dirs is remounted afterwards."""
+    src = tmp_path / "bell.qasm"
+    src.write_text('OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[2];\nh q[0];\ncx q[0],q[1];\n')
+    r = run_worker({"op": "build", "source": {"path": str(src)}, "readable_dirs": [str(tmp_path)]},
+                   30, Limits())
+    assert r.ok and r.data["status"] == "ok" and r.data["num_qubits"] == 2
+

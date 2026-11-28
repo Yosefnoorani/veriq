@@ -213,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.cmd == "mcp":
         if getattr(args, "mcp_missing", False):
-            print("veriq: error: the MCP SDK is not installed; run: pip install 'veriq[mcp]'", file=sys.stderr)
+            print("veriq: error: the MCP SDK is not installed; run: pip install 'veriq-quantum[mcp]'", file=sys.stderr)
             return 3
         from . import mcp_server
 

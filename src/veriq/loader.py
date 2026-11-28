@@ -101,7 +101,7 @@ def _load_qasm(p: Path, framework: str | None = None) -> QuantumCircuit:
             try:
                 qc = qasm3.loads(text)
             except ImportError as exc:  # qiskit.qasm3.loads needs the optional importer package
-                raise LoadError("OpenQASM 3 import needs qiskit-qasm3-import: pip install 'veriq[qasm3]'") from exc
+                raise LoadError("OpenQASM 3 import needs qiskit-qasm3-import: pip install 'veriq-quantum[qasm3]'") from exc
         else:
             from qiskit import qasm2
 
@@ -119,4 +119,4 @@ def _load_qasm(p: Path, framework: str | None = None) -> QuantumCircuit:
 def _extra_hint(module: str | None) -> str:
     root = (module or "").split(".")[0]
     extra = {"cirq": "cirq", "cirq_core": "cirq", "pytket": "tket", "qiskit_qasm3_import": "qasm3"}.get(root)
-    return f" (install the optional extra: pip install 'veriq[{extra}]')" if extra else ""
+    return f" (install the optional extra: pip install 'veriq-quantum[{extra}]')" if extra else ""

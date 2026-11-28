@@ -27,14 +27,11 @@ def parse_expect(expect: str | dict | None) -> dict[str, Any] | None:
 
 
 def _versions() -> dict[str, str]:
-    from importlib.metadata import version
+    from . import __version__, _dist_version
 
-    out = {}
-    for pkg in ("veriq", "qiskit", "qiskit-aer", "mqt.qcec"):
-        try:
-            out[pkg] = version(pkg)
-        except Exception:
-            out[pkg] = "?"
+    out = {"veriq": __version__}
+    for pkg in ("qiskit", "qiskit-aer", "mqt.qcec"):
+        out[pkg] = _dist_version(pkg)
     return out
 
 

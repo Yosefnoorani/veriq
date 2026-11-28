@@ -746,12 +746,9 @@ def explain(result: dict[str, Any]) -> dict[str, Any]:
 
 
 def _version() -> str:
-    try:
-        from importlib.metadata import version
+    from . import __version__
 
-        return version("veriq")
-    except Exception:
-        return "0"
+    return __version__
 
 
 def build_parser(p: argparse.ArgumentParser | None = None) -> argparse.ArgumentParser:

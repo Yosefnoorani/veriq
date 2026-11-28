@@ -111,7 +111,7 @@ def fake_backend(name: str) -> Backend:
     try:
         from qiskit_ibm_runtime import fake_provider as fp
     except ImportError:
-        raise PreflightError("fake IBM backends need qiskit-ibm-runtime (pip install 'veriq[preflight]')") from None
+        raise PreflightError("fake IBM backends need qiskit-ibm-runtime (pip install 'veriq-quantum[preflight]')") from None
     want = _norm(name)
     match = [n for n in fake_backend_names() if _norm(n) == want]
     if not match:

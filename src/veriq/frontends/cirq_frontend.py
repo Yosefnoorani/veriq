@@ -31,7 +31,7 @@ def _require():
     try:
         import cirq  # noqa: F401
     except ImportError as exc:
-        raise LoadError("this circuit needs Cirq, which is not installed: pip install 'veriq[cirq]' "
+        raise LoadError("this circuit needs Cirq, which is not installed: pip install 'veriq-quantum[cirq]' "
                         "(cirq-core)") from exc
     return cirq
 

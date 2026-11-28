@@ -36,6 +36,7 @@ import sys
 import tempfile
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from functools import lru_cache
 from typing import Any
 
@@ -204,10 +205,27 @@ def _bwrap_prefix(tmp: str, readable_dirs: list[str]) -> list[str]:
     home = os.path.realpath(os.path.expanduser("~"))
     needed = [os.path.realpath(sys.prefix), os.path.realpath(sys.base_prefix),
               os.path.realpath(os.path.dirname(os.path.dirname(__file__)))]
+    hidden = ["/tmp"]
+    # Hide $HOME unless the interpreter or this package lives there (so the venv stays visible).
     if home not in ("/", "") and not any(n == home or n.startswith(home + os.sep) for n in needed):
         args += ["--tmpfs", home]  # hide ~/.ssh, browser profiles, tokens, ...
-        for d in readable_dirs:  # a path input under $HOME stays readable
-            args += ["--ro-bind", d, d]
+        hidden.append(home)
+    # Punch holes through the tmpfs mounts for the interpreter/package and for path inputs.
+    # (readable_dirs used to be remounted only in the hide-$HOME branch, so a path under /tmp —
+    # including pytest's tmp_path on GitHub Actions — vanished behind the private /tmp.)
+    seen: set[str] = set()
+    for raw in [*needed, *readable_dirs]:
+        d = os.path.realpath(raw)
+        if d in seen or not os.path.exists(d):
+            continue
+        if not any(d == h or d.startswith(h + os.sep) for h in hidden):
+            continue
+        seen.add(d)
+        acc = "/"
+        for part in Path(d).parts[1:-1]:
+            acc = os.path.join(acc, part)
+            args += ["--dir", acc]
+        args += ["--ro-bind", d, d]
     args += ["--bind", tmp, tmp, "--unshare-all", "--die-with-parent", "--new-session", "--chdir", tmp, "--"]
     return args
 

@@ -25,7 +25,7 @@ def _require():
     try:
         import pytket  # noqa: F401
     except ImportError as exc:
-        raise LoadError("this circuit needs pytket (TKET), which is not installed: pip install 'veriq[tket]'") from exc
+        raise LoadError("this circuit needs pytket (TKET), which is not installed: pip install 'veriq-quantum[tket]'") from exc
     return pytket
 
 

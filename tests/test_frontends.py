@@ -152,7 +152,7 @@ def test_framework_mismatch_errors(tmp_path):
 def test_missing_extra_message(tmp_path, monkeypatch):
     d = _files(tmp_path)
     monkeypatch.setitem(sys.modules, "cirq", None)
-    with pytest.raises(LoadError, match=r"veriq\[cirq\]"):
+    with pytest.raises(LoadError, match=r"veriq-quantum\[cirq\]"):
         load_circuit(d / "bell_cirq.json")
 
 

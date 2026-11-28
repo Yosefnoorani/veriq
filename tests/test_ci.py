@@ -1,5 +1,6 @@
 """`veriq ci`, the .veriq.yml format, the PR markdown, changed-only selection, and the composite action."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from veriq import ci
+from veriq import __version__, ci
 from veriq.cli import main
 from veriq.models import Status
 
@@ -210,7 +211,11 @@ def test_markdown_sample_from_dogfood_config():
     assert "| `hazard_compiled` | ❌ FAIL | FAIL ✓ | 12 → " in md
     assert r"counterexample \|10100>" in md          # pipe escaped inside the table
     assert "> **zero_init_hazard**" in md
-    assert "workflow artifact `veriq-reports`" in md and "qiskit 2.6.1" in md
+    assert "workflow artifact `veriq-reports`" in md
+    assert f"veriq {__version__}" in md and "veriq ?" not in md
+    assert re.search(r"qiskit \d+\.\d+", md)
+    assert re.search(r"qiskit-aer \d+\.\d+", md)
+    assert re.search(r"mqt\.qcec \d+\.\d+", md)
     assert "</sub><br>\n<sub>" in md                  # footer lines don't collapse into one paragraph
 
 

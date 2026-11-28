@@ -23,7 +23,7 @@ veriq verify ansatz_tket.json --reference ansatz.qasm --framework tket
 also allowed in `defaults`) and `framework` / `reference_framework` / `other_framework` (MCP `verify_circuit`,
 `compare_circuits`) override detection; a mismatch (e.g. `--framework tket` on a file that builds a Cirq
 circuit) is a load error (exit 3), not a silent conversion. A missing extra gives
-`... pip install 'veriq[cirq]'` instead of a traceback.
+`... pip install 'veriq-quantum[cirq]'` instead of a traceback.
 
 ## Qubit mapping and endianness (read this once)
 

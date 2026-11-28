@@ -127,14 +127,11 @@ def payload_of(cert: dict[str, Any]) -> bytes:
 # ----------------------------------------------------------------------------- versions / time
 
 def tool_versions() -> dict[str, str]:
-    from importlib.metadata import version
+    from . import __version__, _dist_version
 
-    out = {}
-    for pkg in ("veriq", "qiskit", "qiskit-aer", "mqt.qcec", "cryptography"):
-        try:
-            out[pkg] = version(pkg)
-        except Exception:  # noqa: BLE001
-            out[pkg] = "?"
+    out = {"veriq": __version__}
+    for pkg in ("qiskit", "qiskit-aer", "mqt.qcec", "cryptography"):
+        out[pkg] = _dist_version(pkg)
     out["python"] = platform.python_version()
     out["platform"] = f"{sys.platform}-{platform.machine()}"
     return out
