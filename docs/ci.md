@@ -3,9 +3,8 @@
 There are two pieces: the `veriq ci` command, which reads `.veriq.yml`, and a composite GitHub Action
 (`action.yml`) that wraps it for pull requests.
 
-> Status, 27 Oct 2026: built and tested locally. The action's bash steps run under
-> `scripts/simulate_action.py`, and `actionlint` passes on the workflows. It has **not run on github.com yet**.
-> See "Verified only on GitHub" below.
+> Status: the action runs on github.com in this repository's own `veriq` workflow (`uses: ./`). On the test
+> pull request #1 it posted the sticky PR comment, applied changed-only filtering and uploaded the report artifacts.
 
 ## `.veriq.yml`
 
@@ -97,6 +96,37 @@ On GitHub, the checkout needs `fetch-depth: 0`. Otherwise the base commit is mis
 
 ## The action
 
+### Use it in your workflow
+
+Add `.github/workflows/veriq.yml` to your repository, with a `.veriq.yml` that lists the circuits to check
+(see above):
+
+```yaml
+name: veriq
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write   # sticky PR comment (read-only on fork PRs; the comment step then just warns)
+
+jobs:
+  veriq:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # changed-only needs the PR base commit
+      - uses: Yosefnoorani/veriq@v0.1.2
+        with:
+          config: .veriq.yml
+```
+
+Pin a release tag (`v0.1.2`) for reproducibility.
+Inputs, outputs and permissions are listed below.
+
 ```yaml
 - uses: actions/checkout@v4
   with: { fetch-depth: 0 }
@@ -150,10 +180,9 @@ The simulator runs each `shell: bash` step with `bash -e`, the way the runner do
 and `${{ steps.*.outputs.* }}`, and reports what the `uses:` steps would get: the artifact file list and the
 comment body. It doesn't evaluate `if:` expressions in general, and it doesn't call the GitHub API.
 
-## Verified only on GitHub
+## Checked on GitHub
 
-- That the composite action resolves `uses: ./` and `Yosefnoorani/veriq@v0`. The `v0` tag has to be created and pushed.
-- `setup-python` and a clean `pip install` on the runner image. Locally this was tested on Python 3.13 only.
-- Artifact upload, and the sticky comment's create-then-update cycle against the real API and token permissions.
-- Fork-PR behaviour. `GITHUB_BASE_REF` diffing with `fetch-depth: 0`.
-- How the summary renders in GitHub's Markdown (table escaping, `<sub>`).
+- The composite action resolves with `uses: ./`, and the `v0` tag exists on the remote.
+- `setup-python` and a clean `pip install` on the runner.
+- Artifact upload, and the sticky comment (pull request #1).
+- Not separately checked: fork-PR behaviour, and `GITHUB_BASE_REF` diffing with `fetch-depth: 0`.

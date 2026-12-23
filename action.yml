@@ -1,7 +1,5 @@
 name: Veriq quantum circuit checks
-description: >
-  Verify Qiskit / OpenQASM circuits against references, distributions and compile constraints on every PR.
-  Writes a job summary, uploads HTML reports, and keeps one sticky PR comment up to date.
+description: Prove quantum circuits equal to their references on every PR, with a job summary and a sticky PR comment.
 author: Yosef
 branding:
   icon: check-circle
