@@ -1,4 +1,2 @@
 # Generated HTML reports (benchmark/report output). Excluded from language statistics so GitHub shows Python as the primary language.
-benchmark/**/*.html linguist-generated=true
-reports/**/*.html linguist-generated=true
-docs/sample_report_qft_buggy.html linguist-generated=true
+*.html linguist-generated=true
